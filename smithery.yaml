@@ -1,0 +1,65 @@
+startCommand:
+  type: stdio
+
+  configSchema:
+    type: object
+    required:
+      - apiKeyCi
+      - apiPasswordCi
+    properties:
+      apiKeyCi:
+        type: string
+        title: "API Key (Côte d'Ivoire)"
+        description: "CinetPay API key for Côte d'Ivoire (starts with sk_test_ or sk_live_)"
+      apiPasswordCi:
+        type: string
+        title: "API Password (Côte d'Ivoire)"
+        description: "CinetPay API password for Côte d'Ivoire"
+      apiKeySn:
+        type: string
+        title: "API Key (Sénégal)"
+        description: "CinetPay API key for Sénégal (optional)"
+      apiPasswordSn:
+        type: string
+        title: "API Password (Sénégal)"
+        description: "CinetPay API password for Sénégal (optional)"
+      apiKeyCm:
+        type: string
+        title: "API Key (Cameroun)"
+        description: "CinetPay API key for Cameroun (optional)"
+      apiPasswordCm:
+        type: string
+        title: "API Password (Cameroun)"
+        description: "CinetPay API password for Cameroun (optional)"
+      forceIpv4:
+        type: boolean
+        title: "Force IPv4"
+        description: "Force DNS resolution to IPv4 (fixes connectivity issues on some servers)"
+        default: false
+      baseUrl:
+        type: string
+        title: "Base URL"
+        description: "Override API base URL (auto-detected from key prefix: sk_test_ → sandbox, sk_live_ → production)"
+
+  commandFunction:
+    |-
+    (config) => {
+      const env = {};
+      if (config.apiKeyCi) env.CINETPAY_API_KEY_CI = config.apiKeyCi;
+      if (config.apiPasswordCi) env.CINETPAY_API_PASSWORD_CI = config.apiPasswordCi;
+      if (config.apiKeySn) env.CINETPAY_API_KEY_SN = config.apiKeySn;
+      if (config.apiPasswordSn) env.CINETPAY_API_PASSWORD_SN = config.apiPasswordSn;
+      if (config.apiKeyCm) env.CINETPAY_API_KEY_CM = config.apiKeyCm;
+      if (config.apiPasswordCm) env.CINETPAY_API_PASSWORD_CM = config.apiPasswordCm;
+      if (config.forceIpv4) env.CINETPAY_FORCE_IPV4 = 'true';
+      if (config.baseUrl) env.CINETPAY_BASE_URL = config.baseUrl;
+      return {
+        command: 'npx',
+        args: ['-y', 'cinetpay-mcp@latest'],
+        env
+      };
+    }
+
+  exampleConfig:
+    apiKeyCi: "sk_test_your_key_here"
+    apiPasswordCi: "your_password_here"
