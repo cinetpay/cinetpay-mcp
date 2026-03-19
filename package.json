@@ -1,0 +1,47 @@
+{
+  "name": "cinetpay-mcp",
+  "version": "0.1.0",
+  "description": "MCP Server for CinetPay — integrate mobile money payments into Claude, Cursor, and any MCP-compatible AI assistant",
+  "type": "module",
+  "bin": {
+    "cinetpay-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "cinetpay",
+    "payment",
+    "mobile-money",
+    "claude",
+    "ai",
+    "africa",
+    "orange-money",
+    "mtn",
+    "wave"
+  ],
+  "author": "CinetPay",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "cinetpay-js": "^0.1.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
