@@ -1,6 +1,6 @@
 {
   "name": "cinetpay-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP Server for CinetPay — integrate mobile money payments into Claude, Cursor, and any MCP-compatible AI assistant",
   "type": "module",
   "bin": {
