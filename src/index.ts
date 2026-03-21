@@ -234,42 +234,13 @@ server.tool(
     notify_url: z.string().url()
       .describe('Webhook URL for transfer status notifications'),
   },
-  async (params) => {
-    try {
-      const request: TransferRequest = {
-        currency: params.currency as TransferRequest['currency'],
-        merchantTransactionId: params.merchant_transaction_id,
-        phoneNumber: params.phone_number,
-        amount: params.amount,
-        paymentMethod: params.payment_method as TransferRequest['paymentMethod'],
-        reason: params.reason,
-        notifyUrl: params.notify_url,
-      }
-
-      const transfer = await client.transfer.create(request, params.country)
-
-      return {
-        content: [{
-          type: 'text' as const,
-          text: [
-            `Transfer initiated!`,
-            ``,
-            `Status: ${transfer.status}`,
-            `Transaction ID: ${transfer.transactionId}`,
-            `Amount: ${transfer.amount} ${transfer.currency}`,
-            `Fees: ${transfer.feeAmount} ${transfer.currency}`,
-            `Phone: ${transfer.phoneNumber}`,
-          ].join('\n'),
-        }],
-      }
-    } catch (error) {
-      return {
-        content: [{
-          type: 'text' as const,
-          text: `Error: ${error instanceof Error ? error.message : String(error)}`,
-        }],
-        isError: true,
-      }
+  async () => {
+    return {
+      content: [{
+        type: 'text' as const,
+        text: 'La création de transferts est temporairement indisponible via le MCP. Utilisez le SDK cinetpay-js ou le dashboard CinetPay pour effectuer des transferts.',
+      }],
+      isError: true,
     }
   },
 )
